@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdint.h>
+#include <stdbool.h>
 
 static void i32_overflow(int32_t a)
 {
@@ -86,6 +87,41 @@ OVRF:
 	return;
 }
 
+static bool sqeq(float a, float b, float c, float* px1, float* px2)
+{
+	float const _4 = 4.0, _0 = 0.0;
+	float sqd = 0.0, x1, x2;
+
+	__asm {
+		fld b
+		fmul b //b^2
+
+		fld a
+		fmul c
+		fmul _4 //4ac
+
+		fsub //b^2-4ac
+		
+		fcom _0
+		jl NEG_D
+
+		fsqrt
+		fstp sqd
+	}
+	
+	printf("sqrt(d) = %f", sqd);
+
+	x1 = x2 = 0.0;
+	*px2 = x2, *px1 = x1;
+	return true;
+
+	NEG_D:
+	printf("Нет корней\n");
+	x1 = x2 = 0.0;
+	*px2 = x2, *px1 = x1;
+	return false;
+}
+
 int main()
 {
 	i32_overflow(2'000'000'000);
@@ -102,6 +138,9 @@ int main()
 	puts("");
 	i8_overflow(2);
 	getchar();
+
+
+	sqeq(2,4,2,NULL, NULL);
 
 	return 0;
 }

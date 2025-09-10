@@ -5,6 +5,7 @@ static void i32_overflow(int32_t a)
 {
 	int32_t b = a, c = 0;
 	int32_t x = a, y = b, z = 0;
+	printf("a = %d\n", a);
 	
 	// сложение в C
 	c = a + b;
@@ -24,7 +25,35 @@ static void i32_overflow(int32_t a)
 	return;
 
 	OVRF:	
-	puts("OVERFLOW");
+	puts("i32 OVERFLOW");
+
+	return;
+}
+
+static void i16_overflow(int16_t a) 
+{
+	int16_t b = a, c = 0;
+	int16_t x = a, y = b, z = 0;
+	printf("a = %hd\n", a);
+	
+	c = a + b;
+	printf("a+b = %hd\n", c);
+
+	// сложение asm
+	__asm {
+		mov ax, x // ax=x
+		add ax, y // ax=y
+		mov z, ax // ax=z
+		
+		jo OVRF // jo -> jumps if overflow
+	}
+
+	// ok
+	printf("x+y = %hd\n", z);
+	return;
+
+OVRF:
+	puts("i16 OVERFLOW");
 
 	return;
 }
@@ -35,5 +64,11 @@ int main()
 	puts("");
 	i32_overflow(2'000'000);
 	getchar();
+
+	i16_overflow(20'000);
+	puts("");
+	i16_overflow(2'000);
+	getchar();
+
 	return 0;
 }

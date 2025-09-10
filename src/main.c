@@ -14,8 +14,8 @@ static void i32_overflow(int32_t a)
 	//сложение asm
 	__asm {
 		mov eax, x // eax=x
-		add eax, y // eax=y
-		mov z, eax // eax=z
+		add eax, y // eax+=y
+		mov z, eax // z=eax
 		
 		jo OVRF    //jo -> jumps if overflow   
 	}
@@ -26,6 +26,34 @@ static void i32_overflow(int32_t a)
 
 	OVRF:	
 	puts("i32 OVERFLOW");
+
+	return;
+}
+
+static void i8_overflow(int8_t a)
+{
+	int8_t b = a, c = 0;
+	int8_t x = a, y = b, z = 0;
+	printf("a = %hhd\n", a);
+
+	c = a + b;
+	printf("a+b = %hhd\n", c);
+
+	// сложение asm
+	__asm {
+		mov al, x // al=x
+		add al, y // al+=y
+		mov z, al // z=al
+		
+		jo OVRF // jo -> jumps if overflow
+	}
+
+	// ok
+	printf("x+y = %hhd\n", z);
+	return;
+
+OVRF:
+	puts("i8 OVERFLOW");
 
 	return;
 }
@@ -42,8 +70,8 @@ static void i16_overflow(int16_t a)
 	// сложение asm
 	__asm {
 		mov ax, x // ax=x
-		add ax, y // ax=y
-		mov z, ax // ax=z
+		add ax, y // ax+=y
+		mov z, ax // z=ax
 		
 		jo OVRF // jo -> jumps if overflow
 	}
@@ -68,6 +96,11 @@ int main()
 	i16_overflow(20'000);
 	puts("");
 	i16_overflow(2'000);
+	getchar();
+
+	i8_overflow(120);
+	puts("");
+	i8_overflow(2);
 	getchar();
 
 	return 0;

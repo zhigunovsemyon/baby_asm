@@ -87,9 +87,9 @@ OVRF:
 	return;
 }
 
-static bool sqeq(float a, float b, float c, float* px1, float* px2)
+static bool sqeq(float a, float b, float c)
 {
-	float const _4 = 4.0, _0 = 0.0;
+	float const _4 = 4.0, _0 = 0.0, _2 = 2.0, _neg1 = -1.0;
 	float sqd = 0.0, x1, x2;
 
 	__asm {
@@ -106,19 +106,32 @@ static bool sqeq(float a, float b, float c, float* px1, float* px2)
 		jl NEG_D
 
 		fsqrt
-		fstp sqd
+		fstp sqd // получили корень дискриминанта
+
+		fld _2
+		fmul a
+		fstp a
+
+		fld sqd // -b + sqrt(d) или же sqrt(d) - b
+		fld b
+		fsub
+		fdiv a
+		fstp x1
+
+		fld sqd // -b - sqrt(d) или же -(sqrt(d) + b)
+		fld b
+		fadd
+		fmul _neg1
+		fdiv a
+		fstp x2
 	}
 	
-	printf("sqrt(d) = %f", sqd);
-
-	x1 = x2 = 0.0;
-	*px2 = x2, *px1 = x1;
+	printf("sqrt(d) = %f\n", sqd);
+	printf("x1 = %f, x2 = %f", x1, x2);
 	return true;
 
 	NEG_D:
 	printf("Нет корней\n");
-	x1 = x2 = 0.0;
-	*px2 = x2, *px1 = x1;
 	return false;
 }
 
@@ -139,8 +152,8 @@ int main()
 	i8_overflow(2);
 	getchar();
 
-
-	sqeq(2,4,2,NULL, NULL);
+	sqeq(2,5,2);
+	getchar();
 
 	return 0;
 }

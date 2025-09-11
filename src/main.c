@@ -87,10 +87,12 @@ OVRF:
 	return;
 }
 
-static bool sqeq(float a, float b, float c)
+static void sqeq(float a, float b, float c)
 {
 	float const _4 = 4.0, _0 = 0.0, _2 = 2.0, _neg1 = -1.0;
-	float sqd = 0.0, x1, x2;
+	float sqd, x1, x2;
+
+	printf("Для a = %.3f; b = %.3f, c = %.3f:\n", a, b, c);
 
 	__asm {
 		fld b
@@ -126,13 +128,13 @@ static bool sqeq(float a, float b, float c)
 		fstp x2
 	}
 	
-	printf("sqrt(d) = %f\n", sqd);
-	printf("x1 = %f, x2 = %f", x1, x2);
-	return true;
+	printf("sqrt(d) = %.3f, ", sqd);
+	printf("x1 = %.3f, x2 = %.3f", x1, x2);
+	return;
 
 	NEG_D:
 	printf("Нет корней\n");
-	return false;
+	return;
 }
 
 int main()
